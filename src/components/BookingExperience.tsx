@@ -297,16 +297,23 @@ export function BookingExperience({
               />
             </div>
 
-            <div className="flex items-center gap-3 border-b border-slate-400 pb-2.5 md:col-span-3">
+            <div className="flex items-center gap-3 border-b border-[#2B0A59]/60 pb-2.5 md:col-span-3">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4EFFA] text-[#2B0A59]">
                 <Calendar className="h-4 w-4" />
               </div>
               <input
-                type="date"
+                type="text"
+                onFocus={(e) => {
+                  e.currentTarget.type = "date";
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.value) e.currentTarget.type = "text";
+                }}
                 value={dateQuery}
                 onChange={(e) => setDateQuery(e.target.value)}
+                placeholder="Enter Flight dat..."
                 aria-label="Enter Flight date"
-                className="w-full bg-transparent text-sm text-slate-700 focus:outline-none"
+                className="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none"
               />
             </div>
 

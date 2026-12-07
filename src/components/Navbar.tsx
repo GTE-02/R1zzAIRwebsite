@@ -4,12 +4,12 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Database, Menu, Shield, User, Wrench, X } from "lucide-react";
+import { Bell, Menu, Shield, User, Wrench, X } from "lucide-react";
 import { useRobloxSession } from "./RobloxSessionProvider";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { session, milesAccount, openLinkModal, health } = useRobloxSession();
+  const { session, milesAccount, openLinkModal } = useRobloxSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
 
@@ -51,19 +51,6 @@ export function Navbar() {
 
         {/* Right: Flag, Bell, Account/Roblox Link, Hamburger */}
         <div className="flex items-center gap-4 sm:gap-5">
-          {/* Storage Mode Pill (subtle) */}
-          <span
-            title={
-              health.storageMode === "supabase"
-                ? "Connected to Supabase"
-                : "Local Preview Mode"
-            }
-            className="hidden items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] text-purple-100 lg:inline-flex"
-          >
-            <Database className="h-3 w-3" />
-            {health.storageMode === "supabase" ? "Supabase" : "Preview"}
-          </span>
-
           {/* Region Flag Circle */}
           <span
             title="English (UK)"
